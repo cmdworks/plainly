@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gesture_service">जेस्चर करने पर Plainly को स्क्रीन लॉक करने या सूचनाएँ खोलने देता है। यह आपकी स्क्रीन पर कुछ नहीं पढ़ता।</string>
+</resources>

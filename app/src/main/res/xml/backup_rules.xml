@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11: calculator history and notes stay on the phone. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="history.xml" />
+    <exclude domain="file" path="notes.json" />
+    <exclude domain="file" path="note-photos" />
+</full-backup-content>

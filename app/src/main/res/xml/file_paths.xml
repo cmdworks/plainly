@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone storage and memory cards, and what Scanner has made to be shared; never Plainly's other private files. -->
+<paths>
+    <root-path name="storage" path="storage/" />
+    <cache-path name="shared" path="shared/" />
+</paths>

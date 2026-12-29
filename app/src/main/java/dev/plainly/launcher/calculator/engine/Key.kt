@@ -1,0 +1,15 @@
+// From ZiraCode/calculator (MIT), see third_party/ziracode-calculator.txt
+package dev.plainly.launcher.calculator.engine
+
+enum class Key {
+    DIGIT_0, DIGIT_1, DIGIT_2, DIGIT_3, DIGIT_4, DIGIT_5, DIGIT_6, DIGIT_7, DIGIT_8, DIGIT_9,
+    DECIMAL, ADD, SUBTRACT, MULTIPLY, DIVIDE, PERCENT,
+    PAREN_SMART, PAREN_OPEN, PAREN_CLOSE,
+    CLEAR_ALL, BACKSPACE, EQUALS,
+    SECOND, HYP, ANGLE,
+    SIN, COS, TAN, LN, LOG,
+    SQUARE, POWER, SQRT, RECIPROCAL, FACTORIAL,
+    PI, EULER, EXP, ANS, NCR,
+    MEMORY_CLEAR, MEMORY_RECALL, MEMORY_ADD, MEMORY_SUBTRACT,
+    FRACTION
+}

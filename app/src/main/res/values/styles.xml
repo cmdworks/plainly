@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Plainly" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <!-- The home activity lets the wallpaper through. -->
+    <style name="Theme.Plainly.Home">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>

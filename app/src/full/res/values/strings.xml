@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gesture_service">Lets Plainly lock the screen or open notifications from a gesture. It reads nothing on your screen.</string>
+</resources>

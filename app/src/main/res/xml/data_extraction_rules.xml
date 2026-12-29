@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes go to the cloud only encrypted. Their photos would soon pass Android's size limit, which stops all of it. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <exclude domain="sharedpref" path="history.xml" />
+        <exclude domain="file" path="note-photos" />
+    </cloud-backup>
+    <device-transfer><exclude domain="sharedpref" path="history.xml" /></device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Names Android itself shows. Everything on our own screens is in ui/Words.kt. -->
+<resources>
+    <string name="calculator">कैलकुलेटर</string>
+    <string name="gallery">गैलरी</string>
+    <string name="notes">नोट्स</string>
+    <string name="clock">घड़ी</string>
+    <string name="scanner">स्कैनर</string>
+    <string name="habits">आदतें</string>
+    <string name="calendar">कैलेंडर</string>
+    <string name="recorder">रिकॉर्डर</string>
+    <string name="files">फ़ाइलें</string>
+    <string name="alarm">अलार्म</string>
+    <string name="night_clock">रात की घड़ी</string>
+</resources>

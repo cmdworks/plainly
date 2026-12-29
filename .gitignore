@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.superpowers/
+*.keystore
+dist/
+keystore.properties
+*.jks
+keys/
