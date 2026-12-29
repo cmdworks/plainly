@@ -17,8 +17,8 @@ android {
         applicationId = "dev.plainly.launcher"
         minSdk = 30
         targetSdk = 37
-        versionCode = 21
-        versionName = "0.17.0"
+        versionCode = 23
+        versionName = "0.17.2"
     }
     signingConfigs {
         releaseKey?.let { key ->

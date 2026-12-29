@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -31,15 +32,26 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import dev.plainly.launcher.BuiltIn
 import dev.plainly.launcher.apps.AppEntry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 
-/** Dark parts of a picture become [ink] and light parts [paper]. */
-fun oneColour(ink: Color, paper: Color): ColorFilter {
-    fun row(ink: Float, paper: Float) = (paper - ink).let { floatArrayOf(it * 0.213f, it * 0.715f, it * 0.072f, 0f, ink * 255) }
+/** The [icon]'s background becomes [paper] and what is drawn on it [ink], whichever of the two is lighter. */
+fun oneColour(icon: Bitmap, ink: Color, paper: Color): ColorFilter {
+    val side = 24
+    val small = icon.scale(side, side)
+    fun light(x: Int, y: Int) = small.getPixel(x, y).takeIf { it ushr 24 > 200 }?.let { Color(it) }?.run { red * 0.213f + green * 0.715f + blue * 0.072f }
+    val all = (0 until side).flatMap { x -> (0 until side).mapNotNull { y -> light(x, y)?.let { Triple(x, y, it) } } }
+    val edge = all.filter { (x, y) -> minOf(x, y, side - 1 - x, side - 1 - y) in 1..3 }.map { it.third }.sorted()
+    val tile = edge.getOrElse(edge.size / 2) { 0f }
+    val above = (all.maxOfOrNull { it.third } ?: 1f) - tile
+    val below = (all.minOfOrNull { it.third } ?: 0f) - tile
+    // At least a little apart, so a nearly plain icon is not blown up into noise.
+    val apart = if (above >= -below) above.coerceAtLeast(0.2f) else below.coerceAtMost(-0.2f)
+    fun row(ink: Float, paper: Float) = ((ink - paper) / apart).let { floatArrayOf(it * 0.213f, it * 0.715f, it * 0.072f, 0f, (paper - it * tile) * 255) }
     return ColorFilter.colorMatrix(
         ColorMatrix(row(ink.red, paper.red) + row(ink.green, paper.green) + row(ink.blue, paper.blue) + floatArrayOf(0f, 0f, 0f, 1f, 0f)),
     )
@@ -101,7 +113,10 @@ class AppIcons(private val context: Context) {
         }
         val shaped = modifier.size(size).clip(Leaf)
         val bitmap = image
-        if (bitmap != null) Image(bitmap, contentDescription = null, modifier = shaped, colorFilter = if (homeLook.oneColour) oneColour(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.surface) else null)
+        val ink = MaterialTheme.colorScheme.primary
+        val paper = MaterialTheme.colorScheme.surface
+        val filter = remember(bitmap, homeLook.oneColour, ink, paper) { if (homeLook.oneColour && bitmap != null) oneColour(bitmap.asAndroidBitmap(), ink, paper) else null }
+        if (bitmap != null) Image(bitmap, contentDescription = null, modifier = shaped, colorFilter = filter)
         else Box(shaped.background(MaterialTheme.colorScheme.outlineVariant))
     }
 }

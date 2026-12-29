@@ -1,22 +1,23 @@
 <div align="center">
 
-<img src="docs/pictures/icon.svg" width="96" alt="">
-
-# Plainly
+<h1><picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/logo/horizontal/plainly-horizontal-reversed.svg">
+<img src="docs/logo/horizontal/plainly-horizontal-color.svg" width="360" alt="Plainly">
+</picture></h1>
 
 **A calm home screen for Android, with the small apps you use every day built in.**<br>
 No internet permission. No ads. No accounts.
 
-<a href="https://github.com/cmdworks/plainly/releases/download/v0.17.0-beta.1/Plainly-0.17.0-beta.1.apk"><img src="docs/pictures/download.svg" width="280" height="60" alt="Download the beta for Android"></a>
+<a href="https://github.com/cmdworks/plainly/releases/download/v0.17.2-beta.1/Plainly-0.17.2-beta.1.apk"><img src="docs/pictures/download.svg" width="280" height="60" alt="Download the beta for Android"></a>
 
-0.17.0 beta 1 · Android 11 or newer · 5.6 MB · [All releases](https://github.com/cmdworks/plainly/releases)
+0.17.2 beta 1 · Android 11 or newer · 5.6 MB · [All releases](https://github.com/cmdworks/plainly/releases)
 
 <img src="docs/pictures/home.png" width="24%" alt="Home screen with a large clock, two widgets and icons"> <img src="docs/pictures/home-dark.png" width="24%" alt="The same home screen in dark colours"> <img src="docs/pictures/notes.png" width="24%" alt="Notes, with a pinned checklist"> <img src="docs/pictures/calendar.png" width="24%" alt="Calendar with a month and the day's events">
 
 </div>
 
 > [!WARNING]
-> **This is a beta.** The newest parts have passed automatic tests but have not been tried on a real phone yet.
+> **This is a beta.** It has been tried on one phone so far, and some new parts, such as scanning paper, not yet.
 > Save a backup in Settings now and then, and [tell us what breaks](https://github.com/cmdworks/plainly/issues).
 
 ## What it does

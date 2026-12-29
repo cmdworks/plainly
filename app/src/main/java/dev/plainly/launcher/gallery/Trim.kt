@@ -141,6 +141,9 @@ private fun copy(from: MediaExtractor, to: MediaMuxer, start: Long, end: Long) {
     }
     check(video >= 0)
     from.seekTo(start, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+    // Only the picture went back to a whole frame. Go there again with the sound, or the video begins silent.
+    while (from.sampleTrackIndex != video && from.advance()) Unit
+    from.seekTo(from.sampleTime, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
     to.start()
     val data = ByteBuffer.allocate(room)
     val info = MediaCodec.BufferInfo()
